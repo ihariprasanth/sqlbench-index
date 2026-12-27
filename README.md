@@ -38,6 +38,12 @@ python src/bench.py --rows 250000 --trials 40
 python scripts/generate_charts.py
 ```
 
+## Open to Contributors
+
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/ihariprasanth/sqlbench-index/pulls) [![Good First Issues](https://img.shields.io/github/issues/ihariprasanth/sqlbench-index/good%20first%20issue)](https://github.com/ihariprasanth/sqlbench-index/issues) [![Open Issues](https://img.shields.io/github/issues/ihariprasanth/sqlbench-index)](https://github.com/ihariprasanth/sqlbench-index/issues)
+
+Collaborators and open-source contributors are welcome! Check [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, test commands, and open ideas — or [open a feature idea issue](https://github.com/ihariprasanth/sqlbench-index/issues/new/choose) to claim a task or request collaborator access.
+
 ## License
 
 MIT License — see [LICENSE](LICENSE).
