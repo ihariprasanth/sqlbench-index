@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sqlbench-index v2.0 — SQLite Query Plan &amp; Index Lab</title>
+  <meta name="description" content="Interactive SQLite B-tree query-plan lab comparing full scan, wrong-order composite, single-column, composite, partial, covering, and partial covering indexes across 250k rows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand"><span class="brand-dot"></span>SQLBENCH QUERY LAB <span class="ver">v2.0</span></div>
+      <nav class="nav">
+        <a href="#explorer">Plan Inspector</a>
+        <a href="#charts">Benchmarks</a>
+        <a href="#tradeoff">Write Overhead</a>
+        <a href="#table">Full Data</a>
+        <a href="https://github.com/ihariprasanth/sqlbench-index" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub Source ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Database Internals · SQLite B-Tree · EXPLAIN QUERY PLAN · 250,000 Rows</p>
+        <h1>SQLite Indexing &amp;<br /><span class="accent">Query Plan Lab</span></h1>
+        <p class="lead">
+          Compare <strong>7 real indexing strategies</strong> — including the classic <strong>wrong-order composite trap</strong>
+          and <strong>partial covering indexes</strong> — across query latency, scaling curves (<code>10k → 250k</code>),
+          index disk footprint, and batch <code>INSERT</code> write overhead.
+        </p>
+        <div class="hero-pills">
+          <span class="pill">Full Scan</span>
+          <span class="pill rose">Wrong-Order Anti-Pattern</span>
+          <span class="pill">Single-Col</span>
+          <span class="pill">Composite</span>
+          <span class="pill">Partial</span>
+          <span class="pill emerald">Covering</span>
+          <span class="pill emerald">Partial + Covering</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Interactive Inspector</p>
+            <h2>Query Plan &amp; B-Tree Path Explorer</h2>
+          </div>
+          <p class="sec-note">Pick any strategy to inspect the exact <code>EXPLAIN QUERY PLAN</code>, generated DDL, B-tree lookup path, and measured 250k-row metrics.</p>
+        </div>
+
+        <div class="sql-box card">
+          <div class="sql-lbl">BENCHMARK QUERY (40 TRIALS · 250,000 FILE-BACKED ROWS)</div>
+          <pre class="sql-code">SELECT COUNT(*), SUM(payload_bytes)
+FROM events
+WHERE tenant_id = 42 AND status = 'error' AND created_day &gt;= 200;</pre>
+        </div>
+
+        <div id="stratButtons" class="strat-pills"></div>
+
+        <div id="inspectorCard" class="card inspector"></div>
+      </div>
+    </section>
+
+    <section id="charts" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Real SQLite Measurements</p>
+            <h2>Latency &amp; Scaling Charts</h2>
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <button type="button" class="tab active" data-chart="latency_speedup.svg" data-caption="Log-scale query latency across all 7 strategies on 250,000 file-backed SQLite rows (40 trials).">Latency (Log Scale)</button>
+          <button type="button" class="tab" data-chart="scaling_curve.svg" data-caption="How each indexing strategy scales from 10k to 250k rows. Wrong-order composite indexes scale poorly because a range column breaks leftmost-prefix pruning.">Scaling Curve (10k→250k)</button>
+        </div>
+
+        <div class="chart-card card">
+          <img id="activeChartImg" src="./charts/latency_speedup.svg" alt="SQLite index latency chart" />
+          <p id="activeChartCaption" class="chart-caption">Log-scale query latency across all 7 strategies on 250,000 file-backed SQLite rows (40 trials).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tradeoff" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Production Cost Analysis</p>
+            <h2>Read Speedup vs. Write &amp; Storage Overhead</h2>
+          </div>
+          <p class="sec-note">Indexes are never free — every extra column increases B-tree disk size and slows batch <code>INSERT</code>s.</p>
+        </div>
+        <div class="chart-card card">
+          <img src="./charts/read_vs_write_tradeoff.svg" alt="Insert write overhead and index footprint chart" />
+        </div>
+      </div>
+    </section>
+
+    <section id="table" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Measured Metrics (250,000 Rows)</p>
+            <h2>Full Strategy Comparison Table</h2>
+          </div>
+        </div>
+        <div id="benchTableWrap" class="table-wrap card"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Built by <strong>Hariprasanth T</strong> · All metrics measured by <code>src/bench.py</code> (file-backed SQLite) · MIT License · <a href="https://github.com/ihariprasanth/sqlbench-index" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></p>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

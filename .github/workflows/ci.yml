@@ -14,4 +14,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s tests -v
-      - run: python src/bench.py
+      - run: python src/bench.py --rows 50000 --trials 10 --out-dir /tmp/sqlbench_ci
+      - run: python scripts/generate_charts.py

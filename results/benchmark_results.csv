@@ -1,0 +1,8 @@
+strategy,description,rows,avg_ms,p50_ms,p95_ms,speedup_vs_scan,db_size_mb,index_size_mb,build_ms,insert_10k_ms,plan
+full_table_scan,Baseline heap scan (no index),250000,28.976,28.526,34.8215,1.0,5.035,0.0,0.0,22.45,SCAN events
+wrong_order_composite,Anti-pattern: range column first breaks leftmost-prefix pruning,250000,18.078,17.7722,22.3334,1.6,9.324,4.289,471.5,290.39,SEARCH events USING INDEX idx_wrong (created_day>?)
+single_col_index,Single-column B-tree on tenant_id,250000,6.3195,6.2063,7.6931,4.6,7.492,2.457,207.9,92.71,SEARCH events USING INDEX idx_tenant (tenant_id=?)
+composite_index,"Correct leftmost-prefix (equality, equality, range)",250000,0.3252,0.3277,0.474,89.1,9.324,4.289,455.1,280.15,SEARCH events USING INDEX idx_comp (tenant_id=? AND status=? AND created_day>?)
+partial_index,Partial B-tree covering only status='error' (~25% of rows),250000,0.3048,0.2947,0.4385,95.1,5.816,0.781,102.3,41.85,SEARCH events USING INDEX idx_partial (tenant_id=? AND created_day>?)
+covering_index,Covering index eliminates table heap lookups,250000,0.148,0.1374,0.1682,195.7,10.047,5.012,459.8,291.17,SEARCH events USING COVERING INDEX idx_covering (tenant_id=? AND status=? AND created_day>?)
+covering_partial_index,Partial + Covering: smallest footprint with zero heap lookups,250000,0.2101,0.2008,0.2637,137.9,6.004,0.969,120.2,49.19,SEARCH events USING COVERING INDEX idx_cov_part (tenant_id=? AND created_day>?)

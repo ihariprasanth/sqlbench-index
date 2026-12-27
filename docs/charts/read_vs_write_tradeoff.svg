@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="380" viewBox="0 0 840 380" style="background:#08100d;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;border-radius:12px">
+  <rect x="0.5" y="0.5" width="839" height="379" rx="12" fill="#08100d" stroke="#1b3027"/>
+  <text x="30" y="34" fill="#ecfdf5" font-size="16" font-weight="700">Write Overhead &amp; Disk Footprint Trade-off</text>
+  <text x="30" y="53" fill="#94a398" font-size="11.5">Batch inserting 10,000 rows while index is maintained (file-backed SQLite)</text>
+  <line x1="70" y1="324.0" x2="806" y2="324.0" stroke="#172821" stroke-dasharray="3,4"/>
+  <text x="60" y="328.0" fill="#94a398" font-size="10.5" text-anchor="end">0 ms</text>
+  <line x1="70" y1="276.4" x2="806" y2="276.4" stroke="#172821" stroke-dasharray="3,4"/>
+  <text x="60" y="280.4" fill="#94a398" font-size="10.5" text-anchor="end">69 ms</text>
+  <line x1="70" y1="228.8" x2="806" y2="228.8" stroke="#172821" stroke-dasharray="3,4"/>
+  <text x="60" y="232.8" fill="#94a398" font-size="10.5" text-anchor="end">137 ms</text>
+  <line x1="70" y1="181.2" x2="806" y2="181.2" stroke="#172821" stroke-dasharray="3,4"/>
+  <text x="60" y="185.2" fill="#94a398" font-size="10.5" text-anchor="end">206 ms</text>
+  <line x1="70" y1="133.6" x2="806" y2="133.6" stroke="#172821" stroke-dasharray="3,4"/>
+  <text x="60" y="137.6" fill="#94a398" font-size="10.5" text-anchor="end">275 ms</text>
+  <line x1="70" y1="86.0" x2="806" y2="86.0" stroke="#172821" stroke-dasharray="3,4"/>
+  <text x="60" y="90.0" fill="#94a398" font-size="10.5" text-anchor="end">344 ms</text>
+  <rect x="84.0" y="308.4" width="77.1" height="15.6" fill="#71717a" rx="5"/>
+  <text x="122.6" y="302.4" fill="#ecfdf5" font-size="9.8" font-weight="600" text-anchor="middle">22.4 ms</text>
+  <text x="122.6" y="342" fill="#d1fae5" font-size="9.8" text-anchor="middle">Full Scan</text>
+  <text x="122.6" y="357" fill="#6ee7b7" font-size="9" text-anchor="middle">+0.00 MB</text>
+  <rect x="189.1" y="122.8" width="77.1" height="201.2" fill="#fb7185" rx="5"/>
+  <text x="227.7" y="116.8" fill="#ecfdf5" font-size="9.8" font-weight="600" text-anchor="middle">290.4 ms</text>
+  <text x="227.7" y="342" fill="#d1fae5" font-size="9.8" text-anchor="middle">Wrong Order</text>
+  <text x="227.7" y="357" fill="#6ee7b7" font-size="9" text-anchor="middle">+4.29 MB</text>
+  <rect x="294.3" y="259.8" width="77.1" height="64.2" fill="#f59e0b" rx="5"/>
+  <text x="332.9" y="253.8" fill="#ecfdf5" font-size="9.8" font-weight="600" text-anchor="middle">92.7 ms</text>
+  <text x="332.9" y="342" fill="#d1fae5" font-size="9.8" text-anchor="middle">Single Col</text>
+  <text x="332.9" y="357" fill="#6ee7b7" font-size="9" text-anchor="middle">+2.46 MB</text>
+  <rect x="399.4" y="129.9" width="77.1" height="194.1" fill="#38bdf8" rx="5"/>
+  <text x="438.0" y="123.9" fill="#ecfdf5" font-size="9.8" font-weight="600" text-anchor="middle">280.1 ms</text>
+  <text x="438.0" y="342" fill="#d1fae5" font-size="9.8" text-anchor="middle">Composite</text>
+  <text x="438.0" y="357" fill="#6ee7b7" font-size="9" text-anchor="middle">+4.29 MB</text>
+  <rect x="504.6" y="295.0" width="77.1" height="29.0" fill="#a78bfa" rx="5"/>
+  <text x="543.1" y="289.0" fill="#ecfdf5" font-size="9.8" font-weight="600" text-anchor="middle">41.9 ms</text>
+  <text x="543.1" y="342" fill="#d1fae5" font-size="9.8" text-anchor="middle">Partial</text>
+  <text x="543.1" y="357" fill="#6ee7b7" font-size="9" text-anchor="middle">+0.78 MB</text>
+  <rect x="609.7" y="122.3" width="77.1" height="201.7" fill="#2dd4bf" rx="5"/>
+  <text x="648.3" y="116.3" fill="#ecfdf5" font-size="9.8" font-weight="600" text-anchor="middle">291.2 ms</text>
+  <text x="648.3" y="342" fill="#d1fae5" font-size="9.8" text-anchor="middle">Covering</text>
+  <text x="648.3" y="357" fill="#6ee7b7" font-size="9" text-anchor="middle">+5.01 MB</text>
+  <rect x="714.9" y="289.9" width="77.1" height="34.1" fill="#10b981" rx="5"/>
+  <text x="753.4" y="283.9" fill="#ecfdf5" font-size="9.8" font-weight="600" text-anchor="middle">49.2 ms</text>
+  <text x="753.4" y="342" fill="#d1fae5" font-size="9.8" text-anchor="middle">Partial + Covering</text>
+  <text x="753.4" y="357" fill="#6ee7b7" font-size="9" text-anchor="middle">+0.97 MB</text>
+  <text x="438.0" y="368" fill="#94a398" font-size="11" text-anchor="middle">Index Strategy (annotated with extra disk footprint on 250,000 rows)</text>
+  <text x="18" y="205.0" fill="#94a398" font-size="11.5" text-anchor="middle" transform="rotate(-90 18 205.0)">10k Batch INSERT Time (ms)</text>
+</svg>
