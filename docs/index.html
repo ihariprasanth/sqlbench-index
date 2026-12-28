@@ -19,6 +19,7 @@
         <a href="#charts">Benchmarks</a>
         <a href="#tradeoff">Write Overhead</a>
         <a href="#table">Full Data</a>
+        <a href="#builder">Index Builder</a>
         <a href="https://github.com/ihariprasanth/sqlbench-index" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub Source ↗</a>
       </nav>
     </div>
@@ -116,6 +117,19 @@ WHERE tenant_id = 42 AND status = 'error' AND created_day &gt;= 200;</pre>
         <div id="benchTableWrap" class="table-wrap card"></div>
       </div>
     </section>
+
+    <section id="builder" class="section">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Interactive DDL Sandbox</p>
+            <h2>Custom Index-Order Builder</h2>
+          </div>
+          <p class="sec-note">Reorder columns, flip <code>ASC</code>/<code>DESC</code>, and toggle a partial filter to check leftmost-prefix risk before creating an index.</p>
+        </div>
+        <div id="indexBuilderMount" class="card"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
@@ -126,5 +140,6 @@ WHERE tenant_id = 42 AND status = 'error' AND created_day &gt;= 200;</pre>
 
   <script src="./data.js"></script>
   <script src="./app.js"></script>
+  <script src="./index-builder.js"></script>
 </body>
 </html>
